@@ -1,0 +1,172 @@
+ *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    :root {
+      --pink: #e040b0;
+      --pink-soft: rgba(224,64,176,0.12);
+      --pink-border: rgba(224,64,176,0.3);
+      --bg: #0d0d0d;
+      --bg-alt: #121212;
+      --card: #191919;
+      --border: #252525;
+      --text: #ededed;
+      --muted: #909090;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 0;
+      opacity: 0.018;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+    section, header, footer, main { position: relative; z-index: 1; }
+
+    /* Stack on small screens, side-by-side on md+ */
+    @media (max-width: 767px) {
+      .hero-row {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;
+      }
+      .hero-row > div:first-child { align-items: center; }
+      .hero-row .hero-animate:has(.social-btn) { justify-content: center; }
+    }
+
+    /* ---- Navbar ---- */
+    #navbar { transition: background 0.3s, box-shadow 0.3s; }
+    #navbar.scrolled {
+      background: rgba(13,13,13,0.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-link {
+      position: relative;
+      font-size: 0.95rem; font-weight: 500;
+      color: rgba(237,237,237,0.65);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link::after {
+      content: ''; position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--pink);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    /* ---- Buttons ---- */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, #e040b0, #b82e90);
+      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600; font-size: 1rem;
+      padding: 13px 28px; border-radius: 10px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 0 18px rgba(224,64,176,0.35);
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .btn-primary:hover { box-shadow: 0 0 30px rgba(224,64,176,0.55); transform: translateY(-2px); }
+
+    /* ---- Section heading ---- */
+    .section-title {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: 2.5rem;
+    }
+    .section-title h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem; font-weight: 700;
+      color: var(--text); white-space: nowrap;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--pink), transparent);
+    }
+
+    /* ---- Cards ---- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .card:hover { border-color: var(--pink-border); transform: translateY(-3px); }
+
+    /* ---- Skill pill ---- */
+    .skill-pill {
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      color: var(--text);
+      font-size: 0.9rem; font-weight: 500;
+      padding: 7px 16px; border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+ 
+    /* ---- Skill category label ---- */
+    .skill-cat {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--pink); margin-bottom: 14px;
+    }
+
+    /* ---- Contact link row ---- */
+    .contact-link {
+      display: flex; align-items: center; gap: 18px;
+      padding: 20px 24px; border-radius: 14px;
+      border: 1px solid var(--border); background: var(--card);
+      text-decoration: none; color: var(--text);
+      font-size: 1rem; font-weight: 500;
+      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    }
+    .contact-link:hover {
+      border-color: var(--pink);
+      background: rgba(224,64,176,0.05);
+      transform: translateX(5px);
+    }
+    .contact-link .icon-wrap {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--pink-soft); border: 1px solid var(--pink-border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-link .label { font-size: 0.78rem; color: var(--muted); margin-bottom: 1px; }
+
+    /* ---- Cert badge ---- */
+    .cert-badge {
+      display: inline-flex; align-items: center; gap: 20px;
+      padding: 22px 30px; border-radius: 16px;
+      border: 1px solid var(--pink);
+      background: linear-gradient(135deg, #191919, #202020);
+      box-shadow: 0 0 20px rgba(224,64,176,0.15);
+    }
+
+    /* ---- Scroll reveal ---- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+
+    /* ---- Mobile menu ---- */
+    #mobile-nav { display: none; }
+    #mobile-nav.open { display: flex; }
+
+    /* ---- Social icon btn ---- */
+    .social-btn {
+      width: 42px; height: 42px; border-radius: 10px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .social-btn:hover { border-color: var(--pink); background: rgba(224,64,176,0.1); }
